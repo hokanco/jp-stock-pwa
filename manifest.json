@@ -1,0 +1,26 @@
+{
+  "name": "日本株分析・保有管理PWA",
+  "short_name": "日本株PWA",
+  "description": "個人投資家向けの日本株おすすめ分析・保有証券管理・買い増しシミュレーション・Web Push通知対応PWA",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1120",
+  "theme_color": "#0f172a",
+  "lang": "ja",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='36' fill='%230f172a'/%3E%3Crect x='10' y='10' width='172' height='172' rx='28' fill='none' stroke='%2338bdf8' stroke-opacity='0.35' stroke-width='4'/%3E%3Cpolyline points='34,132 72,96 106,112 154,54' fill='none' stroke='%2334d399' stroke-width='12' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='132,54 154,54 154,76' fill='none' stroke='%2334d399' stroke-width='10' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='72' cy='96' r='6' fill='%2338bdf8'/%3E%3Ccircle cx='106' cy='112' r='6' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230f172a'/%3E%3Crect x='24' y='24' width='464' height='464' rx='76' fill='none' stroke='%2338bdf8' stroke-opacity='0.35' stroke-width='10'/%3E%3Cpolyline points='92,352 192,256 284,298 412,144' fill='none' stroke='%2334d399' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpolyline points='352,144 412,144 412,204' fill='none' stroke='%2334d399' stroke-width='26' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='192' cy='256' r='16' fill='%2338bdf8'/%3E%3Ccircle cx='284' cy='298' r='16' fill='%2338bdf8'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

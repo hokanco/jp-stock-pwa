@@ -1,0 +1,123 @@
+{
+  "updatedAt": "2026-12-26T08:00:00Z",
+  "appUrl": "./index.html",
+  "holdings": [
+    {
+      "code": "9432",
+      "name": "NTT",
+      "shares": 1000,
+      "avgPrice": 148.0,
+      "currentPrice": 156.5,
+      "dividendPerShare": 5.2,
+      "buyTarget": 150,
+      "sellTarget": 190,
+      "perkValue": 1500,
+      "analystRating": 4.5
+    },
+    {
+      "code": "8306",
+      "name": "三菱UFJ FG",
+      "shares": 200,
+      "avgPrice": 1420,
+      "currentPrice": 1845,
+      "dividendPerShare": 60,
+      "buyTarget": 1650,
+      "sellTarget": 1800,
+      "perkValue": 0,
+      "analystRating": 4.7
+    },
+    {
+      "code": "8267",
+      "name": "イオン",
+      "shares": 100,
+      "avgPrice": 3350,
+      "currentPrice": 3720,
+      "dividendPerShare": 40,
+      "buyTarget": 3450,
+      "sellTarget": 4100,
+      "perkValue": 12000,
+      "analystRating": 3.6
+    },
+    {
+      "code": "2914",
+      "name": "JT",
+      "shares": 100,
+      "avgPrice": 3680,
+      "currentPrice": 4120,
+      "dividendPerShare": 194,
+      "buyTarget": 3950,
+      "sellTarget": 4600,
+      "perkValue": 0,
+      "analystRating": 4.2
+    }
+  ],
+  "watchlist": [
+    {
+      "code": "9432",
+      "name": "NTT",
+      "currentPrice": 156.5,
+      "dividendPerShare": 5.2,
+      "analystRating": 4.5,
+      "perkValue": 1500,
+      "perkScore": 1.5,
+      "buyTarget": 150,
+      "sellTarget": 190
+    },
+    {
+      "code": "7203",
+      "name": "トヨタ自動車",
+      "currentPrice": 2890,
+      "dividendPerShare": 90,
+      "analystRating": 4.6,
+      "perkValue": 0,
+      "perkScore": 1.0,
+      "buyTarget": 2700,
+      "sellTarget": 3400
+    },
+    {
+      "code": "8267",
+      "name": "イオン",
+      "currentPrice": 3720,
+      "dividendPerShare": 40,
+      "analystRating": 3.6,
+      "perkValue": 12000,
+      "perkScore": 2.0,
+      "buyTarget": 3450,
+      "sellTarget": 4100
+    },
+    {
+      "code": "8306",
+      "name": "三菱UFJ FG",
+      "currentPrice": 1845,
+      "dividendPerShare": 60,
+      "analystRating": 4.7,
+      "perkValue": 0,
+      "perkScore": 1.0,
+      "buyTarget": 1650,
+      "sellTarget": 1800
+    },
+    {
+      "code": "2914",
+      "name": "JT",
+      "currentPrice": 4120,
+      "dividendPerShare": 194,
+      "analystRating": 4.2,
+      "perkValue": 0,
+      "perkScore": 1.0,
+      "buyTarget": 3950,
+      "sellTarget": 4600
+    },
+    {
+      "code": "3003",
+      "name": "ヒューリック",
+      "currentPrice": 1410,
+      "dividendPerShare": 54,
+      "analystRating": 4.1,
+      "perkValue": 3000,
+      "perkScore": 1.7,
+      "buyTarget": 1450,
+      "sellTarget": 1700
+    }
+  ],
+  "subscriptions": []
+}

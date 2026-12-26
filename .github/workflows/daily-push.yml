@@ -1,0 +1,33 @@
+name: Daily Web Push Notification
+
+on:
+  schedule:
+    # 毎日 08:00 UTC = 17:00 JST
+    - cron: '0 8 * * *'
+  workflow_dispatch: # GitHub Actions画面からの手動実行テスト用
+
+jobs:
+  send-daily-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+
+      - name: Install web-push dependency
+        run: npm install --no-save web-push
+
+      - name: Run Web Push notification script
+        env:
+          VAPID_PUBLIC_KEY: ${{ secrets.VAPID_PUBLIC_KEY }}
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          VAPID_SUBJECT: ${{ secrets.VAPID_SUBJECT }}
+          PUSH_SUBSCRIPTION: ${{ secrets.PUSH_SUBSCRIPTION }}
+          APP_URL: ${{ secrets.APP_URL }}
+        run: node scripts/send-push.js
