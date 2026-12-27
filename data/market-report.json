@@ -1,10 +1,10 @@
 {
   "version": "2.0.0",
-  "updatedAt": "2026-12-27T12:48:42+09:00",
-  "dataMode": "ai-live",
+  "updatedAt": "2026-12-27T17:43:16+09:00",
+  "dataMode": "live",
   "liveStocksUpdated": 10,
   "totalStocks": 10,
-  "aiEnabled": true,
+  "aiEnabled": false,
   "aiModel": "gemini-helium",
   "marketSummary": "配当利回り3%超の銀行・不動産や、ポイント・買物還元が充実した通信・小売が分散投資の中核となります。JTや商社などPER20倍超の割高銘柄は押し目待ちとし、割安な高配当株と実用優待株の組合せが有効です。",
   "stocks": [
