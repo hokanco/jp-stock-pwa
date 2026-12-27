@@ -154,9 +154,12 @@ async function main() {
     return;
   }
 
-  const publicKey = process.env.VAPID_PUBLIC_KEY;
-  const privateKey = process.env.VAPID_PRIVATE_KEY;
-  const subject = process.env.VAPID_SUBJECT || 'mailto:example@example.com';
+  const publicKey = (process.env.VAPID_PUBLIC_KEY || '').trim();
+  const privateKey = (process.env.VAPID_PRIVATE_KEY || '').trim();
+  let subject = (process.env.VAPID_SUBJECT || 'mailto:example@example.com').trim();
+  if (subject && !subject.startsWith('mailto:') && !subject.startsWith('https://') && !subject.startsWith('http://') && subject.includes('@')) {
+    subject = `mailto:${subject}`;
+  }
 
   if (!publicKey || !privateKey) {
     throw new Error('環境変数 VAPID_PUBLIC_KEY と VAPID_PRIVATE_KEY を設定してください。');
