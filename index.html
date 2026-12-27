@@ -407,6 +407,8 @@
             </button>
           </div>
 
+          <p id="push-diag-status" class="rounded-lg bg-slate-900/70 px-3 py-2 font-mono text-[10px] text-slate-400 ring-1 ring-slate-800">診断情報: 読み込み中...</p>
+
           <!-- Subscription Output -->
           <div class="space-y-2 pt-2 border-t border-slate-800">
             <div class="flex flex-wrap items-center justify-between gap-2">
@@ -1419,6 +1421,34 @@
           badge.textContent = '未許可';
           badge.className = 'shrink-0 rounded-full bg-slate-800 px-2.5 py-1 text-[11px] font-medium text-slate-300 ring-1 ring-slate-700';
         }
+        updateDiagStatus();
+      }
+
+      async function updateDiagStatus(extra = '') {
+        const el = document.getElementById('push-diag-status');
+        if (!el) return;
+        const notifPerm = ('Notification' in window) ? Notification.permission : 'unsupported';
+        const swState = ('serviceWorker' in navigator)
+          ? (swRegistration ? 'registered' : 'pending')
+          : 'unsupported';
+        let permApi = 'n/a';
+        if (navigator.permissions && navigator.permissions.query) {
+          try {
+            const st = await navigator.permissions.query({ name: 'notifications' });
+            permApi = st.state;
+          } catch {
+            permApi = 'err';
+          }
+        }
+        const parts = [
+          `secure=${window.isSecureContext}`,
+          `Notification=${notifPerm}`,
+          `PermissionsAPI=${permApi}`,
+          `SW=${swState}`,
+          `Push=${'PushManager' in window}`
+        ];
+        if (extra) parts.push(extra);
+        el.textContent = `診断: ${parts.join(' / ')}`;
       }
 
       function showSubscriptionOutput(subObj) {
@@ -1491,7 +1521,8 @@
           const permission = await Notification.requestPermission();
           updatePermissionBadge();
           if (permission !== 'granted') {
-            showToast('通知の許可が得られませんでした。ブラウザ設定をご確認ください。', true);
+            updateDiagStatus(`lastRequest=${permission}`);
+            showToast(`通知の許可が得られませんでした (状態: ${permission})`, true);
             return;
           }
 
@@ -1502,9 +1533,11 @@
           });
 
           showSubscriptionOutput(subscription.toJSON());
+          updateDiagStatus('subscribed=true');
           showToast('Web Push購読が完了しました！JSONをコピーまたはダウンロードしてください。');
         } catch (err) {
           console.error('Push subscribe error:', err);
+          updateDiagStatus(`err=${err.name || err.message}`);
           showToast(`購読エラー: ${err.message}`, true);
         }
       }
