@@ -69,7 +69,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">日本株分析・保有管理PWA</h1>
-            <span id="app-version-badge" class="rounded-full bg-sky-500/15 px-2 py-0.5 text-[10px] font-semibold text-sky-300 ring-1 ring-sky-500/30 tabular-nums">v1.1.0</span>
+            <span id="app-version-badge" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30 tabular-nums">v2.0.0</span>
           </div>
           <p class="text-[11px] text-slate-400">おすすめ分析 / 保有管理 / 買い増し試算 / 毎日17時Web Push</p>
         </div>
@@ -95,13 +95,13 @@
     <!-- Toast Container -->
     <div id="toast" class="pointer-events-none fixed bottom-24 right-4 z-50 hidden max-w-sm rounded-xl border border-emerald-500/40 bg-slate-900/95 px-4 py-3 text-sm text-emerald-100 shadow-xl backdrop-blur md:bottom-6"></div>
 
-    <!-- Mock Data Banner -->
-    <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3.5 py-2 text-xs text-amber-200">
-      <div class="flex items-center gap-2">
-        <span class="rounded bg-amber-500/20 px-1.5 py-0.5 font-semibold text-amber-300">DEMO</span>
-        <span>銘柄データ・株価はサンプルのモックデータです。投資判断はご自身で最新株価をご確認ください（税率計算: 20.315%）。</span>
+    <!-- Live Data & AI Analysis Banner -->
+    <div id="data-status-banner" class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-500/25 bg-sky-500/10 px-3.5 py-2.5 text-xs text-sky-100">
+      <div class="flex items-center gap-2 min-w-0">
+        <span id="data-mode-badge" class="shrink-0 rounded bg-sky-500/20 px-1.5 py-0.5 font-semibold text-sky-300">読込中</span>
+        <span id="market-summary-text" class="leading-snug">最新の市場データ・AI分析を読み込んでいます…</span>
       </div>
-      <span class="text-[11px] text-amber-300/80" id="last-updated-label"></span>
+      <span class="shrink-0 text-[11px] text-sky-300/80 tabular-nums" id="last-updated-label"></span>
     </div>
 
     <!-- ===================== TAB 1: DASHBOARD ===================== -->
@@ -331,6 +331,7 @@
             <p class="text-[11px] text-slate-400">エクスポートしたJSONは <code class="text-sky-300">scripts/portfolio.json</code> にそのまま反映可能</p>
           </div>
           <div class="flex flex-wrap items-center gap-2">
+            <button id="apply-recommended-btn" class="rounded-lg bg-sky-500/20 px-3 py-1.5 text-xs font-semibold text-sky-300 ring-1 ring-sky-500/35 hover:bg-sky-500/30 transition">AIおすすめ構成を反映</button>
             <button id="open-add-modal-btn" class="rounded-lg bg-emerald-500 px-3 py-1.5 text-xs font-semibold text-slate-950 hover:bg-emerald-400 transition">＋ 銘柄を追加</button>
             <button id="export-portfolio-btn" class="rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-slate-700 hover:bg-slate-700 transition">JSON出力</button>
             <label class="cursor-pointer rounded-lg bg-slate-800 px-3 py-1.5 text-xs font-medium text-slate-200 ring-1 ring-slate-700 hover:bg-slate-700 transition">
@@ -565,7 +566,8 @@
       const STORAGE_KEY_SUB = 'jp_stock_pwa_push_subscription_v1';
 
       // Realistic mock data for Japanese stocks (for immediate demonstration)
-      const RECOMMENDED_STOCKS = [
+      let latestRecommendedPortfolio = [];
+      let RECOMMENDED_STOCKS = [
         {
           code: '9432',
           name: 'NTT',
@@ -1011,6 +1013,10 @@
                     <span>魅力度: ${s.perkScore.toFixed(1)}</span>
                   </div>
                 </div>
+                ${s.aiReason ? `
+                <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-2 text-[11px] text-emerald-100/90 leading-snug">
+                  <span class="mr-1 rounded bg-emerald-500/20 px-1 py-0.5 text-[9px] font-semibold text-emerald-300">AI</span>${s.aiReason}
+                </div>` : ''}
               </div>
 
               <div class="mt-3 pt-3 border-t border-slate-800/80 flex items-center justify-between text-[11px]">
@@ -1738,6 +1744,85 @@
           downloadJson('subscription.json', JSON.parse(val));
           showToast('subscription.json をダウンロードしました');
         });
+
+        const applyRecBtn = document.getElementById('apply-recommended-btn');
+        if (applyRecBtn) {
+          applyRecBtn.addEventListener('click', () => {
+            if (!latestRecommendedPortfolio.length) {
+              showToast('おすすめ構成データがまだ読み込まれていません', true);
+              return;
+            }
+            if (!confirm('現在の保有銘柄一覧を「おすすめバランス構成」に置き換えますか？（※localStorageに保存されます）')) return;
+            holdings = structuredClone(latestRecommendedPortfolio);
+            saveHoldings();
+            renderPortfolio();
+            showToast(`おすすめ構成（${holdings.length}銘柄）を反映しました`);
+          });
+        }
+      }
+
+      async function loadMarketReport() {
+        const banner = document.getElementById('data-status-banner');
+        const badge = document.getElementById('data-mode-badge');
+        const summary = document.getElementById('market-summary-text');
+        const updated = document.getElementById('last-updated-label');
+
+        try {
+          const res = await fetch(`./data/market-report.json?t=${Date.now()}`, { cache: 'no-store' });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const report = await res.json();
+
+          if (Array.isArray(report.stocks) && report.stocks.length > 0) {
+            RECOMMENDED_STOCKS = report.stocks;
+          }
+          if (Array.isArray(report.recommendedPortfolio) && report.recommendedPortfolio.length > 0) {
+            latestRecommendedPortfolio = report.recommendedPortfolio;
+          }
+
+          // 保有銘柄の現在値・配当・目標価格のみ最新データで同期（平均取得単価と株数は維持）
+          const byCode = new Map(RECOMMENDED_STOCKS.map((s) => [s.code, s]));
+          let synced = false;
+          holdings.forEach((h) => {
+            const live = byCode.get(h.code);
+            if (live) {
+              h.currentPrice = live.price;
+              h.dividendPerShare = live.dividendPerShare;
+              h.analystRating = live.analystRating;
+              if (!h.buyTarget) h.buyTarget = live.buyTarget;
+              if (!h.sellTarget) h.sellTarget = live.sellTarget;
+              synced = true;
+            }
+          });
+          if (synced) saveHoldings();
+
+          const mode = report.dataMode || 'seed';
+          if (mode === 'ai-live') {
+            banner.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-2.5 text-xs text-emerald-100';
+            badge.className = 'shrink-0 rounded bg-emerald-500/20 px-1.5 py-0.5 font-semibold text-emerald-300';
+            badge.textContent = 'AI分析 LIVE';
+          } else if (mode === 'live') {
+            banner.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-sky-500/30 bg-sky-500/10 px-3.5 py-2.5 text-xs text-sky-100';
+            badge.className = 'shrink-0 rounded bg-sky-500/20 px-1.5 py-0.5 font-semibold text-sky-300';
+            badge.textContent = '実データ LIVE';
+          } else {
+            banner.className = 'flex flex-wrap items-center justify-between gap-2 rounded-xl border border-amber-500/25 bg-amber-500/10 px-3.5 py-2.5 text-xs text-amber-100';
+            badge.className = 'shrink-0 rounded bg-amber-500/20 px-1.5 py-0.5 font-semibold text-amber-300';
+            badge.textContent = '初期データ';
+          }
+
+          summary.textContent = report.marketSummary || '最新データを読み込みました（税率計算: 20.315%）。';
+          if (report.updatedAt) {
+            updated.textContent = `更新: ${new Date(report.updatedAt).toLocaleString('ja-JP')}`;
+          }
+
+          renderDashboard();
+          renderPortfolio();
+          renderNotificationPreview();
+        } catch (err) {
+          console.warn('market-report.json load fallback:', err);
+          badge.textContent = 'ローカル';
+          summary.textContent = '内蔵データで表示しています（投資判断は最新株価をご確認ください）。';
+        }
       }
 
       // ---------- Boot ----------
@@ -1756,6 +1841,7 @@
         renderNotificationPreview();
         updatePermissionBadge();
         registerServiceWorker();
+        loadMarketReport();
       });
     })();
   </script>

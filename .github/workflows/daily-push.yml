@@ -6,14 +6,46 @@ on:
     - cron: '0 8 * * *'
   workflow_dispatch: # GitHub Actions画面からの手動実行テスト用
 
+permissions:
+  contents: write
+
 jobs:
   send-daily-push:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install Python dependencies (yfinance + google-genai)
+        continue-on-error: true
+        run: pip install --quiet yfinance google-genai
+
+      - name: Update market data & Gemini AI analysis
+        continue-on-error: true
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          GEMINI_MODEL: gemini-helium
+        run: python3 scripts/update-market-report.py
+
+      - name: Commit updated market report if changed
+        continue-on-error: true
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if ! git diff --quiet data/market-report.json scripts/portfolio.json 2>/dev/null; then
+            git add data/market-report.json scripts/portfolio.json
+            git commit -m "chore: update daily market report and AI analysis"
+            git push
+          else
+            echo "No market report changes to commit."
+          fi
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
