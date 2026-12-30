@@ -69,16 +69,17 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">日本株分析・保有管理PWA</h1>
-            <span id="app-version-badge" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30 tabular-nums">v2.1.0</span>
+            <span id="app-version-badge" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30 tabular-nums">v2.2.0</span>
           </div>
-          <p class="text-[11px] text-slate-400">おすすめ分析 / 保有管理 / 買い増し試算 / 毎日17時Web Push</p>
+          <p class="text-[11px] text-slate-400">日本株・米国株分析 / 保有管理 / 買い増し試算 / Web Push</p>
         </div>
       </div>
 
       <!-- Desktop Tabs -->
       <nav class="hidden md:flex items-center gap-1 rounded-xl bg-slate-900/90 p-1 ring-1 ring-slate-800" aria-label="メインナビゲーション">
-        <button data-tab="dashboard" class="tab-btn rounded-lg px-4 py-2 text-sm font-medium transition">おすすめ分析</button>
-        <button data-tab="portfolio" class="tab-btn rounded-lg px-4 py-2 text-sm font-medium transition">保有管理・試算</button>
+        <button data-tab="dashboard" class="tab-btn rounded-lg px-4 py-2 text-sm font-medium transition">日本株</button>
+        <button data-tab="us-stocks" class="tab-btn rounded-lg px-4 py-2 text-sm font-medium transition">米国株</button>
+        <button data-tab="portfolio" class="tab-btn rounded-lg px-4 py-2 text-sm font-medium transition">保有・試算</button>
         <button data-tab="notifications" class="tab-btn rounded-lg px-4 py-2 text-sm font-medium transition">通知設定</button>
       </nav>
 
@@ -213,6 +214,114 @@
               </tr>
             </thead>
             <tbody id="stocks-table-body" class="divide-y divide-slate-800/70"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TAB 1.5: US STOCKS ===================== -->
+    <section id="tab-us-stocks" class="hidden space-y-5">
+      <!-- US Market Summary Banner -->
+      <div class="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-indigo-500/25 bg-indigo-500/10 px-3.5 py-2.5 text-xs text-indigo-100">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="shrink-0 rounded bg-indigo-500/25 px-1.5 py-0.5 font-semibold text-indigo-200">US AI</span>
+          <span id="us-market-summary-text" class="leading-snug">米国株・ETFデータを読み込んでいます…</span>
+        </div>
+        <span id="us-fx-badge" class="shrink-0 rounded-full bg-slate-900/70 px-2.5 py-0.5 text-[11px] font-medium text-indigo-200 ring-1 ring-indigo-500/30 tabular-nums">$1 = ¥155.00</span>
+      </div>
+
+      <!-- US Top Summary Stats -->
+      <div class="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <div class="rounded-2xl border border-slate-800 bg-[#111c32] p-4">
+          <p class="text-xs text-slate-400">監視米国株・ETF</p>
+          <p class="mt-1 text-2xl font-bold text-white tabular-nums" id="us-total-count">0</p>
+          <p class="mt-1 text-[11px] text-slate-400">成長テック・連続増配・ETF</p>
+        </div>
+        <div class="rounded-2xl border border-emerald-500/20 bg-[#111c32] p-4">
+          <p class="text-xs text-emerald-300">買い推奨シグナル</p>
+          <p class="mt-1 text-2xl font-bold text-emerald-400 tabular-nums" id="us-buy-count">0</p>
+          <p class="mt-1 text-[11px] text-slate-400">買い目標価格以下など</p>
+        </div>
+        <div class="rounded-2xl border border-sky-500/20 bg-[#111c32] p-4">
+          <p class="text-xs text-sky-300">平均配当利回り</p>
+          <p class="mt-1 text-2xl font-bold text-sky-400 tabular-nums" id="us-avg-yield">0.00%</p>
+          <p class="mt-1 text-[11px] text-slate-400">米ドル建て税引前予想</p>
+        </div>
+        <div class="rounded-2xl border border-indigo-500/20 bg-[#111c32] p-4">
+          <p class="text-xs text-indigo-300">参考為替レート</p>
+          <p class="mt-1 text-2xl font-bold text-indigo-300 tabular-nums" id="us-fx-kpi">¥155.00</p>
+          <p class="mt-1 text-[11px] text-slate-400">USD / JPY（自動取得）</p>
+        </div>
+      </div>
+
+      <!-- US Filter & Sort Bar -->
+      <div class="rounded-2xl border border-slate-800 bg-[#111c32] p-4 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h2 class="text-sm font-bold text-white">米国株・ETFおすすめ分析フィルター</h2>
+            <p class="text-[11px] text-slate-400">銘柄名・ティッカーを押すと Yahoo! Finance（米国版）が開きます</p>
+          </div>
+          <div class="inline-flex rounded-lg bg-slate-900 p-1 ring-1 ring-slate-800">
+            <button id="us-view-card-btn" class="rounded-md px-3 py-1 text-xs font-medium bg-indigo-500/25 text-indigo-200">カード</button>
+            <button id="us-view-table-btn" class="rounded-md px-3 py-1 text-xs font-medium text-slate-400 hover:text-white">テーブル</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <div>
+            <label class="mb-1 block text-[11px] text-slate-400" for="us-filter-search">キーワード検索</label>
+            <input id="us-filter-search" type="text" placeholder="ティッカー / 銘柄名 / セクター..." class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white placeholder-slate-500 focus:border-indigo-400 focus:outline-none" />
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] text-slate-400" for="us-filter-signal">売買シグナル</label>
+            <select id="us-filter-signal" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none">
+              <option value="all">すべて</option>
+              <option value="buy">買い推奨のみ</option>
+              <option value="hold">ホールドのみ</option>
+              <option value="sell">売り推奨のみ</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] text-slate-400" for="us-filter-type">種別</label>
+            <select id="us-filter-type" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none">
+              <option value="all">すべて</option>
+              <option value="stock">個別株のみ</option>
+              <option value="etf">ETFのみ</option>
+            </select>
+          </div>
+          <div>
+            <label class="mb-1 block text-[11px] text-slate-400" for="us-sort-by">並び替え</label>
+            <select id="us-sort-by" class="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-xs text-white focus:border-indigo-400 focus:outline-none">
+              <option value="rating_desc">評価が高い順</option>
+              <option value="yield_desc">配当利回りが高い順</option>
+              <option value="score_desc">総合スコアが高い順</option>
+              <option value="per_asc">PERが低い順(割安)</option>
+              <option value="pbr_asc">PBRが低い順(割安)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- US Cards Container -->
+      <div id="us-stocks-card-grid" class="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3"></div>
+
+      <!-- US Table Container -->
+      <div id="us-stocks-table-wrap" class="hidden overflow-hidden rounded-2xl border border-slate-800 bg-[#111c32]">
+        <div class="overflow-x-auto scrollbar-thin">
+          <table class="w-full min-w-[880px] text-left text-xs">
+            <thead class="border-b border-slate-800 bg-slate-900/80 text-slate-400">
+              <tr>
+                <th class="px-4 py-3 font-medium">銘柄</th>
+                <th class="px-3 py-3 font-medium">シグナル</th>
+                <th class="px-3 py-3 font-medium text-right">現在値 (USD / 円)</th>
+                <th class="px-3 py-3 font-medium text-right">評価</th>
+                <th class="px-3 py-3 font-medium text-right">配当利回り</th>
+                <th class="px-3 py-3 font-medium">配当特徴 / 種別</th>
+                <th class="px-3 py-3 font-medium text-right">PER / PBR</th>
+                <th class="px-4 py-3 font-medium">AIコメント</th>
+              </tr>
+            </thead>
+            <tbody id="us-stocks-table-body" class="divide-y divide-slate-800/70"></tbody>
           </table>
         </div>
       </div>
@@ -483,15 +592,19 @@
 
   <!-- Mobile Bottom Navigation -->
   <nav class="fixed bottom-0 inset-x-0 z-30 flex md:hidden items-center justify-around border-t border-slate-800 bg-[#0f172a]/95 py-2 backdrop-blur" aria-label="モバイルナビゲーション">
-    <button data-tab="dashboard" class="tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-4 py-1 text-[11px] font-medium">
+    <button data-tab="dashboard" class="tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
-      <span>おすすめ</span>
+      <span>日本株</span>
     </button>
-    <button data-tab="portfolio" class="tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-4 py-1 text-[11px] font-medium">
+    <button data-tab="us-stocks" class="tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium">
+      <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      <span>米国株</span>
+    </button>
+    <button data-tab="portfolio" class="tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21.21 15.89A10 10 0 1 1 8 2.83"/><path d="M22 12A10 10 0 0 0 12 2v10z"/></svg>
       <span>保有・試算</span>
     </button>
-    <button data-tab="notifications" class="tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-4 py-1 text-[11px] font-medium">
+    <button data-tab="notifications" class="tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium">
       <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
       <span>通知設定</span>
     </button>
@@ -785,6 +898,10 @@
 
       let holdings = loadHoldings();
       let currentView = 'card';
+      let usCurrentView = 'card';
+      let usdJpy = 155.0;
+      let usMarketSummary = '成長テック株と連続増配・高配当ETFを組み合わせた米国株ウォッチリストです。';
+      let usStocks = [];
       let chartInstance = null;
       let swRegistration = null;
 
@@ -795,6 +912,21 @@
 
       function stockProfileUrl(code) {
         return `https://finance.yahoo.co.jp/quote/${encodeURIComponent(String(code || '').trim())}.T/profile`;
+      }
+
+      function usQuoteUrl(code) {
+        return `https://finance.yahoo.com/quote/${encodeURIComponent(String(code || '').trim())}`;
+      }
+
+      function usProfileUrl(code) {
+        return `https://finance.yahoo.com/quote/${encodeURIComponent(String(code || '').trim())}/profile`;
+      }
+
+      function fmtUsd(num, decimals = 2) {
+        return '$' + Number(num || 0).toLocaleString('en-US', {
+          minimumFractionDigits: decimals,
+          maximumFractionDigits: decimals
+        });
       }
 
       function fmtYen(num, decimals = 0) {
@@ -880,7 +1012,7 @@
 
       // ---------- Tab Navigation ----------
       function switchTab(tabName) {
-        ['dashboard', 'portfolio', 'notifications'].forEach((name) => {
+        ['dashboard', 'us-stocks', 'portfolio', 'notifications'].forEach((name) => {
           const sec = document.getElementById(`tab-${name}`);
           if (sec) sec.classList.toggle('hidden', name !== tabName);
         });
@@ -894,16 +1026,165 @@
 
         document.querySelectorAll('.tab-btn-mobile').forEach((btn) => {
           const active = btn.dataset.tab === tabName;
-          btn.className = `tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-4 py-1 text-[11px] font-medium ${
+          btn.className = `tab-btn-mobile flex flex-col items-center gap-0.5 rounded-lg px-3 py-1 text-[11px] font-medium ${
             active ? 'text-sky-400' : 'text-slate-400'
           }`;
         });
 
-        if (tabName === 'portfolio') {
+        if (tabName === 'us-stocks') {
+          renderUsStocks();
+        } else if (tabName === 'portfolio') {
           renderPortfolio();
         } else if (tabName === 'notifications') {
           renderNotificationPreview();
         }
+      }
+
+      // ---------- US Stocks Rendering ----------
+      function renderUsStocks() {
+        const search = document.getElementById('us-filter-search').value.trim().toLowerCase();
+        const signalFilter = document.getElementById('us-filter-signal').value;
+        const typeFilter = document.getElementById('us-filter-type').value;
+        const sortBy = document.getElementById('us-sort-by').value;
+
+        document.getElementById('us-market-summary-text').textContent = usMarketSummary;
+        document.getElementById('us-fx-badge').textContent = `$1 = ¥${Number(usdJpy).toFixed(2)}`;
+        document.getElementById('us-fx-kpi').textContent = `¥${Number(usdJpy).toFixed(2)}`;
+
+        const enriched = usStocks.map((s) => {
+          const divYield = calcDividendYield(s.price, s.dividendPerShare);
+          const score = Number(s.analystRating || 3.0) * (divYield + 1.0);
+          const signal = judgeSignal(s);
+          const jpyPrice = Number(s.price || 0) * Number(usdJpy || 155);
+          return { ...s, divYield, score, signal, jpyPrice };
+        });
+
+        document.getElementById('us-total-count').textContent = enriched.length;
+        document.getElementById('us-buy-count').textContent = enriched.filter((s) => s.signal.key === 'buy').length;
+        const avgYield = enriched.length
+          ? enriched.reduce((sum, s) => sum + s.divYield, 0) / enriched.length
+          : 0;
+        document.getElementById('us-avg-yield').textContent = fmtPct(avgYield);
+
+        const filtered = enriched.filter((s) => {
+          if (search) {
+            const hay = `${s.code} ${s.name} ${s.sector} ${s.dividendNote || ''}`.toLowerCase();
+            if (!hay.includes(search)) return false;
+          }
+          if (signalFilter !== 'all' && s.signal.key !== signalFilter) return false;
+          if (typeFilter !== 'all' && (s.assetType || 'stock') !== typeFilter) return false;
+          return true;
+        });
+
+        filtered.sort((a, b) => {
+          switch (sortBy) {
+            case 'yield_desc': return b.divYield - a.divYield;
+            case 'score_desc': return b.score - a.score;
+            case 'per_asc': return (a.per || 999) - (b.per || 999);
+            case 'pbr_asc': return (a.pbr || 999) - (b.pbr || 999);
+            default: return (b.analystRating || 0) - (a.analystRating || 0);
+          }
+        });
+
+        const cardGrid = document.getElementById('us-stocks-card-grid');
+        if (filtered.length === 0) {
+          cardGrid.innerHTML = `<div class="col-span-full rounded-2xl border border-slate-800 bg-[#111c32] p-8 text-center text-sm text-slate-400">条件に一致する米国株・ETFがありません。</div>`;
+        } else {
+          cardGrid.innerHTML = filtered.map((s) => `
+            <article class="flex flex-col justify-between rounded-2xl border border-slate-800 bg-[#111c32] p-4 transition hover:border-indigo-400/50">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <a href="${usQuoteUrl(s.code)}" target="_blank" rel="noopener noreferrer" class="group block min-w-0" title="Yahoo! Financeで ${s.name} (${s.code}) の株式情報を開く">
+                    <div class="flex items-center gap-2">
+                      <span class="rounded bg-indigo-500/20 px-1.5 py-0.5 text-[11px] font-mono font-semibold text-indigo-200 group-hover:bg-indigo-500/35 transition">${s.code}</span>
+                      <span class="text-[11px] text-slate-400">${s.sector}</span>
+                      ${s.assetType === 'etf' ? '<span class="rounded bg-amber-500/15 px-1.5 py-0.5 text-[9px] font-semibold text-amber-300">ETF</span>' : ''}
+                    </div>
+                    <h3 class="mt-1 inline-flex items-center gap-1 text-base font-bold text-white group-hover:text-indigo-300 transition">
+                      <span>${s.name}</span>
+                      <svg class="h-3.5 w-3.5 shrink-0 text-slate-500 group-hover:text-indigo-300 transition" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                    </h3>
+                  </a>
+                  <div class="text-right space-y-1 shrink-0">
+                    ${signalBadgeHtml(s.signal)}
+                    <p class="text-[10px] text-slate-400">${s.signal.reason}</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-3 gap-2 rounded-xl bg-slate-900/80 p-2.5 ring-1 ring-slate-800/90 text-center">
+                  <div>
+                    <p class="text-[10px] text-slate-400">現在値</p>
+                    <p class="text-sm font-bold text-white tabular-nums">${fmtUsd(s.price)}</p>
+                    <p class="text-[9px] text-slate-400 tabular-nums">約${fmtYen(s.jpyPrice)}</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-slate-400">配当利回り</p>
+                    <p class="text-sm font-bold text-emerald-400 tabular-nums">${fmtPct(s.divYield)}</p>
+                    <p class="text-[9px] text-slate-400 tabular-nums">${fmtUsd(s.dividendPerShare)}/年</p>
+                  </div>
+                  <div>
+                    <p class="text-[10px] text-slate-400">評価</p>
+                    <p class="text-sm font-bold text-indigo-300 tabular-nums">★${Number(s.analystRating || 0).toFixed(1)}</p>
+                    <p class="text-[9px] text-slate-400">${s.analystLabel || '-'}</p>
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-x-4 gap-y-1.5 text-xs">
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">PER</span>
+                    <span class="text-slate-200 tabular-nums">${Number(s.per || 0).toFixed(1)}倍</span>
+                  </div>
+                  <div class="flex justify-between">
+                    <span class="text-slate-400">PBR</span>
+                    <span class="text-slate-200 tabular-nums">${Number(s.pbr || 0).toFixed(2)}倍</span>
+                  </div>
+                </div>
+
+                <div class="rounded-xl border border-slate-800 bg-slate-900/50 px-2.5 py-2 text-[11px] text-slate-300">
+                  <span class="font-medium text-indigo-300">特徴: </span>${s.dividendNote || '-'}
+                </div>
+
+                ${s.aiReason ? `
+                <div class="rounded-xl border border-emerald-500/20 bg-emerald-500/5 px-2.5 py-2 text-[11px] text-emerald-100/90 leading-snug">
+                  <span class="mr-1 rounded bg-emerald-500/20 px-1 py-0.5 text-[9px] font-semibold text-emerald-300">AI</span>${s.aiReason}
+                </div>` : ''}
+              </div>
+
+              <div class="mt-3 pt-3 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <span class="text-slate-400 tabular-nums">目標 買${fmtUsd(s.buyTarget, 0)} / 売${fmtUsd(s.sellTarget, 0)}</span>
+                <div class="flex items-center gap-3">
+                  <a href="${usProfileUrl(s.code)}" target="_blank" rel="noopener noreferrer" class="text-indigo-300 hover:text-indigo-200 underline decoration-indigo-500/40 underline-offset-2 whitespace-nowrap">企業概要↗</a>
+                  <a href="${usQuoteUrl(s.code)}" target="_blank" rel="noopener noreferrer" class="rounded-lg bg-indigo-500/15 px-2.5 py-1 font-semibold text-indigo-200 ring-1 ring-indigo-500/30 hover:bg-indigo-500/25 transition whitespace-nowrap">詳細↗</a>
+                </div>
+              </div>
+            </article>
+          `).join('');
+        }
+
+        const tbody = document.getElementById('us-stocks-table-body');
+        tbody.innerHTML = filtered.map((s) => `
+          <tr class="hover:bg-slate-800/40 transition">
+            <td class="px-4 py-3">
+              <a href="${usQuoteUrl(s.code)}" target="_blank" rel="noopener noreferrer" class="group flex items-center gap-2">
+                <span class="rounded bg-indigo-500/20 px-1.5 py-0.5 font-mono text-[11px] font-semibold text-indigo-200">${s.code}</span>
+                <div>
+                  <p class="font-semibold text-white group-hover:text-indigo-300 transition">${s.name} <span class="text-[10px] text-slate-500">↗</span></p>
+                  <p class="text-[10px] text-slate-400">${s.sector}</p>
+                </div>
+              </a>
+            </td>
+            <td class="px-3 py-3">${signalBadgeHtml(s.signal)}<div class="mt-0.5 text-[10px] text-slate-400">${s.signal.reason}</div></td>
+            <td class="px-3 py-3 text-right font-semibold text-white tabular-nums">${fmtUsd(s.price)}<div class="text-[10px] text-slate-400">約${fmtYen(s.jpyPrice)}</div></td>
+            <td class="px-3 py-3 text-right text-indigo-300 tabular-nums">★${Number(s.analystRating || 0).toFixed(1)}<div class="text-[10px] text-slate-400">${s.analystLabel || '-'}</div></td>
+            <td class="px-3 py-3 text-right font-semibold text-emerald-400 tabular-nums">${fmtPct(s.divYield)}<div class="text-[10px] text-slate-400">${fmtUsd(s.dividendPerShare)}/年</div></td>
+            <td class="px-3 py-3 text-[11px] text-slate-300">${s.dividendNote || '-'}</td>
+            <td class="px-3 py-3 text-right text-slate-300 tabular-nums">${Number(s.per || 0).toFixed(1)}倍<div class="text-[10px] text-slate-400">${Number(s.pbr || 0).toFixed(2)}倍</div></td>
+            <td class="px-4 py-3 text-[11px] text-emerald-100/90 max-w-[240px]">${s.aiReason || '-'}</td>
+          </tr>
+        `).join('');
+
+        cardGrid.classList.toggle('hidden', usCurrentView !== 'card');
+        document.getElementById('us-stocks-table-wrap').classList.toggle('hidden', usCurrentView !== 'table');
       }
 
       // ---------- Dashboard Rendering ----------
@@ -1619,6 +1900,23 @@
           renderDashboard();
         });
 
+        ['us-filter-search', 'us-filter-signal', 'us-filter-type', 'us-sort-by'].forEach((id) => {
+          document.getElementById(id).addEventListener('input', renderUsStocks);
+          document.getElementById(id).addEventListener('change', renderUsStocks);
+        });
+        document.getElementById('us-view-card-btn').addEventListener('click', () => {
+          usCurrentView = 'card';
+          document.getElementById('us-view-card-btn').className = 'rounded-md px-3 py-1 text-xs font-medium bg-indigo-500/25 text-indigo-200';
+          document.getElementById('us-view-table-btn').className = 'rounded-md px-3 py-1 text-xs font-medium text-slate-400 hover:text-white';
+          renderUsStocks();
+        });
+        document.getElementById('us-view-table-btn').addEventListener('click', () => {
+          usCurrentView = 'table';
+          document.getElementById('us-view-table-btn').className = 'rounded-md px-3 py-1 text-xs font-medium bg-indigo-500/25 text-indigo-200';
+          document.getElementById('us-view-card-btn').className = 'rounded-md px-3 py-1 text-xs font-medium text-slate-400 hover:text-white';
+          renderUsStocks();
+        });
+
         // Simulation
         document.getElementById('sim-holding-select').addEventListener('change', (e) => {
           const h = holdings[Number(e.target.value)];
@@ -1798,6 +2096,15 @@
           if (Array.isArray(report.recommendedPortfolio) && report.recommendedPortfolio.length > 0) {
             latestRecommendedPortfolio = report.recommendedPortfolio;
           }
+          if (Array.isArray(report.usStocks) && report.usStocks.length > 0) {
+            usStocks = report.usStocks;
+          }
+          if (report.usdJpy && Number(report.usdJpy) > 0) {
+            usdJpy = Number(report.usdJpy);
+          }
+          if (report.usMarketSummary) {
+            usMarketSummary = report.usMarketSummary;
+          }
 
           // 保有銘柄の現在値・配当・目標価格のみ最新データで同期（平均取得単価と株数は維持）
           const byCode = new Map(RECOMMENDED_STOCKS.map((s) => [s.code, s]));
@@ -1836,6 +2143,7 @@
           }
 
           renderDashboard();
+          renderUsStocks();
           renderPortfolio();
           renderNotificationPreview();
         } catch (err) {

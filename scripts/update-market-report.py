@@ -215,6 +215,171 @@ STOCK_MASTER = [
 ]
 
 
+# 米国株・ETF監視マスタ
+US_STOCK_MASTER = [
+    {
+        "code": "AAPL",
+        "ticker": "AAPL",
+        "name": "Apple",
+        "sector": "情報技術",
+        "assetType": "stock",
+        "dividendNote": "四半期配当・連続増配",
+        "fallbackPrice": 245.0,
+        "fallbackDividend": 1.04,
+        "fallbackPer": 33.5,
+        "fallbackPbr": 52.0,
+        "fallbackRating": 4.4,
+        "fallbackLabel": "強気",
+        "fallbackBuyTarget": 225.0,
+        "fallbackSellTarget": 275.0,
+    },
+    {
+        "code": "MSFT",
+        "ticker": "MSFT",
+        "name": "Microsoft",
+        "sector": "情報技術",
+        "assetType": "stock",
+        "dividendNote": "四半期配当・連続増配",
+        "fallbackPrice": 440.0,
+        "fallbackDividend": 3.32,
+        "fallbackPer": 32.8,
+        "fallbackPbr": 11.2,
+        "fallbackRating": 4.7,
+        "fallbackLabel": "強気",
+        "fallbackBuyTarget": 410.0,
+        "fallbackSellTarget": 495.0,
+    },
+    {
+        "code": "NVDA",
+        "ticker": "NVDA",
+        "name": "NVIDIA",
+        "sector": "半導体",
+        "assetType": "stock",
+        "dividendNote": "四半期配当（成長重視）",
+        "fallbackPrice": 140.0,
+        "fallbackDividend": 0.04,
+        "fallbackPer": 46.0,
+        "fallbackPbr": 48.0,
+        "fallbackRating": 4.8,
+        "fallbackLabel": "強気",
+        "fallbackBuyTarget": 125.0,
+        "fallbackSellTarget": 165.0,
+    },
+    {
+        "code": "GOOGL",
+        "ticker": "GOOGL",
+        "name": "Alphabet",
+        "sector": "通信サービス",
+        "assetType": "stock",
+        "dividendNote": "四半期配当・自社株買い",
+        "fallbackPrice": 195.0,
+        "fallbackDividend": 0.80,
+        "fallbackPer": 22.4,
+        "fallbackPbr": 7.1,
+        "fallbackRating": 4.6,
+        "fallbackLabel": "強気",
+        "fallbackBuyTarget": 180.0,
+        "fallbackSellTarget": 225.0,
+    },
+    {
+        "code": "AMZN",
+        "ticker": "AMZN",
+        "name": "Amazon",
+        "sector": "一般消費財",
+        "assetType": "stock",
+        "dividendNote": "無配（成長投資集中）",
+        "fallbackPrice": 225.0,
+        "fallbackDividend": 0.0,
+        "fallbackPer": 38.5,
+        "fallbackPbr": 8.4,
+        "fallbackRating": 4.6,
+        "fallbackLabel": "強気",
+        "fallbackBuyTarget": 205.0,
+        "fallbackSellTarget": 260.0,
+    },
+    {
+        "code": "KO",
+        "ticker": "KO",
+        "name": "Coca-Cola",
+        "sector": "生活必需品",
+        "assetType": "stock",
+        "dividendNote": "四半期配当・60年以上連続増配",
+        "fallbackPrice": 63.0,
+        "fallbackDividend": 1.94,
+        "fallbackPer": 22.1,
+        "fallbackPbr": 10.5,
+        "fallbackRating": 4.2,
+        "fallbackLabel": "やや強気",
+        "fallbackBuyTarget": 60.0,
+        "fallbackSellTarget": 72.0,
+    },
+    {
+        "code": "PG",
+        "ticker": "PG",
+        "name": "Procter & Gamble",
+        "sector": "生活必需品",
+        "assetType": "stock",
+        "dividendNote": "四半期配当・65年以上連続増配",
+        "fallbackPrice": 168.0,
+        "fallbackDividend": 4.03,
+        "fallbackPer": 25.0,
+        "fallbackPbr": 7.6,
+        "fallbackRating": 4.1,
+        "fallbackLabel": "やや強気",
+        "fallbackBuyTarget": 158.0,
+        "fallbackSellTarget": 186.0,
+    },
+    {
+        "code": "JNJ",
+        "ticker": "JNJ",
+        "name": "Johnson & Johnson",
+        "sector": "ヘルスケア",
+        "assetType": "stock",
+        "dividendNote": "四半期配当・60年以上連続増配",
+        "fallbackPrice": 152.0,
+        "fallbackDividend": 4.96,
+        "fallbackPer": 15.2,
+        "fallbackPbr": 4.9,
+        "fallbackRating": 4.0,
+        "fallbackLabel": "やや強気",
+        "fallbackBuyTarget": 146.0,
+        "fallbackSellTarget": 172.0,
+    },
+    {
+        "code": "VYM",
+        "ticker": "VYM",
+        "name": "Vanguard High Dividend ETF",
+        "sector": "高配当ETF",
+        "assetType": "etf",
+        "dividendNote": "年4回分配・米国高配当分散",
+        "fallbackPrice": 130.0,
+        "fallbackDividend": 3.55,
+        "fallbackPer": 18.0,
+        "fallbackPbr": 2.9,
+        "fallbackRating": 4.5,
+        "fallbackLabel": "強気",
+        "fallbackBuyTarget": 122.0,
+        "fallbackSellTarget": 145.0,
+    },
+    {
+        "code": "SCHD",
+        "ticker": "SCHD",
+        "name": "Schwab US Dividend ETF",
+        "sector": "配当成長ETF",
+        "assetType": "etf",
+        "dividendNote": "年4回分配・財務優良増配ETF",
+        "fallbackPrice": 28.5,
+        "fallbackDividend": 1.02,
+        "fallbackPer": 16.5,
+        "fallbackPbr": 3.2,
+        "fallbackRating": 4.5,
+        "fallbackLabel": "強気",
+        "fallbackBuyTarget": 26.5,
+        "fallbackSellTarget": 33.0,
+    },
+]
+
+
 def load_json_safe(path: Path) -> dict:
     if not path.exists():
         return {}
@@ -414,6 +579,177 @@ def run_gemini_analysis(stocks: list[dict]) -> dict | None:
         return None
 
 
+def fetch_usd_jpy(default_rate: float = 155.0) -> float:
+    """yfinance で USD/JPY 参考為替レートを取得。失敗時は前回値またはデフォルト値を返す。"""
+    try:
+        import yfinance as yf_mod
+        hist = yf_mod.Ticker("USDJPY=X").history(period="5d")
+        if not hist.empty and "Close" in hist:
+            rate = safe_float(hist["Close"].dropna().iloc[-1])
+            if rate and 50 < rate < 400:
+                return round(rate, 2)
+    except Exception as exc:
+        print(f"[WARN] USDJPY=X の取得失敗: {exc}", file=sys.stderr)
+    return round(float(default_rate or 155.0), 2)
+
+
+def fetch_us_market_stocks(prev_us_by_code: dict) -> tuple[list[dict], int]:
+    """yfinance で米国株・ETFの最新株価(USD)・配当・PER・PBRを取得。"""
+    yf = None
+    try:
+        import yfinance as yf_mod
+        yf = yf_mod
+    except ImportError:
+        print("[WARN] yfinance が未インストールのため米国株は前回値/デフォルト値を使用します。", file=sys.stderr)
+
+    results = []
+    live_count = 0
+
+    for item in US_STOCK_MASTER:
+        code = item["code"]
+        prev = prev_us_by_code.get(code, {})
+
+        price = safe_float(prev.get("price"), item["fallbackPrice"])
+        dividend = safe_float(prev.get("dividendPerShare"), item["fallbackDividend"])
+        per = safe_float(prev.get("per"), item["fallbackPer"])
+        pbr = safe_float(prev.get("pbr"), item["fallbackPbr"])
+        price_source = prev.get("priceSource", "cached")
+
+        if yf is not None:
+            try:
+                tk = yf.Ticker(item["ticker"])
+                hist = tk.history(period="5d")
+                if not hist.empty and "Close" in hist:
+                    fetched_price = safe_float(hist["Close"].dropna().iloc[-1])
+                    if fetched_price and fetched_price > 0:
+                        price = round(fetched_price, 2)
+                        price_source = "yfinance"
+                        live_count += 1
+
+                info = tk.info or {}
+                div_rate = safe_float(info.get("dividendRate"))
+                if div_rate is not None and div_rate >= 0:
+                    dividend = round(div_rate, 2)
+                elif item["assetType"] == "etf":
+                    yld = safe_float(info.get("yield")) or safe_float(info.get("dividendYield"))
+                    if yld and 0 < yld < 0.25:
+                        dividend = round(price * yld, 2)
+                fwd_pe = safe_float(info.get("forwardPE")) or safe_float(info.get("trailingPE"))
+                if fwd_pe and 0 < fwd_pe < 500:
+                    per = round(fwd_pe, 1)
+                pb = safe_float(info.get("priceToBook"))
+                if pb and 0 < pb < 200:
+                    pbr = round(pb, 2)
+            except Exception as exc:
+                print(f"[WARN] {item['ticker']} の取得失敗: {exc}", file=sys.stderr)
+
+        results.append({
+            "code": code,
+            "name": item["name"],
+            "sector": item["sector"],
+            "assetType": item["assetType"],
+            "currency": "USD",
+            "price": price,
+            "dividendPerShare": dividend,
+            "dividendNote": item["dividendNote"],
+            "analystRating": safe_float(prev.get("analystRating"), item["fallbackRating"]),
+            "analystLabel": prev.get("analystLabel", item["fallbackLabel"]),
+            "per": per,
+            "pbr": pbr,
+            "buyTarget": safe_float(prev.get("buyTarget"), item["fallbackBuyTarget"]),
+            "sellTarget": safe_float(prev.get("sellTarget"), item["fallbackSellTarget"]),
+            "aiReason": prev.get("aiReason", "米国市場を代表する優良銘柄。成長性と配当バランスを確認。"),
+            "priceSource": price_source,
+        })
+
+    return results, live_count
+
+
+def run_gemini_us_analysis(us_stocks: list[dict], usd_jpy: float) -> dict | None:
+    """Gemini API で米国株・ETFのおすすめ分析を生成。"""
+    api_key = (os.environ.get("GEMINI_API_KEY") or "").strip()
+    if not api_key:
+        return None
+
+    try:
+        from google import genai
+    except ImportError:
+        return None
+
+    model = (os.environ.get("GEMINI_MODEL") or "gemini-helium").strip()
+    compact_us = [
+        {
+            "code": s["code"],
+            "name": s["name"],
+            "sector": s["sector"],
+            "assetType": s["assetType"],
+            "priceUSD": s["price"],
+            "dividendPerShareUSD": s["dividendPerShare"],
+            "dividendYieldPct": round((s["dividendPerShare"] / s["price"]) * 100, 2) if s["price"] > 0 else 0,
+            "per": s["per"],
+            "pbr": s["pbr"],
+            "dividendNote": s["dividendNote"],
+        }
+        for s in us_stocks
+    ]
+
+    prompt = (
+        f"あなたは日本の個人投資家向けの米国株アナリストです（参考為替: 1ドル={usd_jpy}円）。"
+        "以下の最新の実データ（米ドル建て株価・配当・PER・PBR）のみを根拠に、"
+        "「成長株と高配当・連続増配のバランス」を重視した米国株おすすめ分析を日本語JSONで返してください。\n"
+        "制約:\n"
+        "- usMarketSummary は60〜110文字程度で簡潔に（為替リスクにも軽く触れる）\n"
+        "- 各銘柄の aiReason は35〜65文字程度で、強み・配当・バリュエーション・リスクの要点を記載\n"
+        "- analystRating は 1.0〜5.0、analystLabel は「強気」「やや強気」「中立」「やや弱気」のいずれか\n"
+        "- buyTarget / sellTarget は米ドル建てで現在値の約0.88〜0.98倍 / 1.05〜1.25倍の妥当な価格にする\n\n"
+        f"対象米国株データ:\n{json.dumps(compact_us, ensure_ascii=False)}"
+    )
+
+    schema = {
+        "type": "object",
+        "properties": {
+            "usMarketSummary": {"type": "string"},
+            "usStockInsights": {
+                "type": "array",
+                "items": {
+                    "type": "object",
+                    "properties": {
+                        "code": {"type": "string"},
+                        "analystRating": {"type": "number"},
+                        "analystLabel": {"type": "string"},
+                        "buyTarget": {"type": "number"},
+                        "sellTarget": {"type": "number"},
+                        "aiReason": {"type": "string"},
+                    },
+                    "required": ["code", "analystRating", "analystLabel", "buyTarget", "sellTarget", "aiReason"],
+                },
+            },
+        },
+        "required": ["usMarketSummary", "usStockInsights"],
+    }
+
+    try:
+        client = genai.Client(api_key=api_key)
+        interaction = client.interactions.create(
+            model=model,
+            input=prompt,
+            response_format={
+                "type": "text",
+                "mime_type": "application/json",
+                "schema": schema,
+            },
+        )
+        raw_text = interaction.output_text
+        if not raw_text:
+            return None
+        parsed = json.loads(raw_text)
+        print(f"[OK] Gemini ({model}) による米国株分析を生成しました。")
+        return parsed
+    except Exception as exc:
+        print(f"[WARN] Gemini 米国株API 呼び出し失敗: {exc}", file=sys.stderr)
+        return None
+
+
 def sync_portfolio_prices(stocks_by_code: dict, recommended_holdings: list[dict]) -> None:
     """scripts/portfolio.json の現在値・目標価格を最新データに同期。"""
     portfolio = load_json_safe(PORTFOLIO_PATH)
@@ -555,6 +891,42 @@ def main() -> int:
                     "rationale": note,
                 })
 
+    # 米国株・ETFデータと為替レートを取得（日本株レポートとは独立して安全に更新）
+    prev_us_by_code = {
+        s.get("code"): s for s in (prev_report.get("usStocks") or []) if s.get("code")
+    }
+    usd_jpy = fetch_usd_jpy(safe_float(prev_report.get("usdJpy"), 155.0))
+    us_stocks, us_live_count = fetch_us_market_stocks(prev_us_by_code)
+    us_by_code = {s["code"]: s for s in us_stocks}
+
+    us_ai_result = run_gemini_us_analysis(us_stocks, usd_jpy)
+    us_market_summary = prev_report.get(
+        "usMarketSummary",
+        "成長テック株と連続増配・高配当ETFを組み合わせた米国株ウォッチリストです。円建て評価では為替変動（USD/JPY）もあわせてご確認ください。",
+    )
+    us_ai_enabled = False
+    if us_ai_result:
+        us_ai_enabled = True
+        if us_ai_result.get("usMarketSummary"):
+            us_market_summary = us_ai_result["usMarketSummary"]
+        for ins in us_ai_result.get("usStockInsights") or []:
+            code = ins.get("code")
+            if code in us_by_code:
+                st = us_by_code[code]
+                rating = safe_float(ins.get("analystRating"))
+                if rating is not None:
+                    st["analystRating"] = round(min(5.0, max(1.0, rating)), 1)
+                if ins.get("analystLabel"):
+                    st["analystLabel"] = str(ins["analystLabel"])
+                bt = safe_float(ins.get("buyTarget"))
+                sp = safe_float(ins.get("sellTarget"))
+                if bt and bt > 0:
+                    st["buyTarget"] = round(bt, 2)
+                if sp and sp > 0:
+                    st["sellTarget"] = round(sp, 2)
+                if ins.get("aiReason"):
+                    st["aiReason"] = str(ins["aiReason"])
+
     if ai_enabled and live_count > 0:
         data_mode = "ai-live"
     elif live_count > 0:
@@ -564,7 +936,7 @@ def main() -> int:
 
     now_jst = datetime.now(JST).isoformat(timespec="seconds")
     report = {
-        "version": "2.0.0",
+        "version": "2.2.0",
         "updatedAt": now_jst,
         "dataMode": data_mode,
         "liveStocksUpdated": live_count,
@@ -574,6 +946,12 @@ def main() -> int:
         "marketSummary": market_summary,
         "stocks": stocks,
         "recommendedPortfolio": recommended_holdings,
+        "usdJpy": usd_jpy,
+        "usLiveStocksUpdated": us_live_count,
+        "usTotalStocks": len(us_stocks),
+        "usAiEnabled": us_ai_enabled,
+        "usMarketSummary": us_market_summary,
+        "usStocks": us_stocks,
     }
 
     REPORT_PATH.parent.mkdir(parents=True, exist_ok=True)
@@ -583,7 +961,11 @@ def main() -> int:
     )
     sync_portfolio_prices(stocks_by_code, recommended_holdings)
 
-    print(f"[DONE] {REPORT_PATH} を更新しました (mode={data_mode}, live={live_count}/{len(stocks)}, ai={ai_enabled})")
+    print(
+        f"[DONE] {REPORT_PATH} を更新しました "
+        f"(mode={data_mode}, jp={live_count}/{len(stocks)}, us={us_live_count}/{len(us_stocks)}, "
+        f"usdjpy={usd_jpy}, ai={ai_enabled}, us_ai={us_ai_enabled})"
+    )
     return 0
 
 
