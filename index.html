@@ -69,7 +69,7 @@
         <div>
           <div class="flex items-center gap-2">
             <h1 class="text-base font-bold tracking-tight text-white sm:text-lg">日本株分析・保有管理PWA</h1>
-            <span id="app-version-badge" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30 tabular-nums">v2.2.0</span>
+            <span id="app-version-badge" class="rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-300 ring-1 ring-emerald-500/30 tabular-nums">v2.3.0</span>
           </div>
           <p class="text-[11px] text-slate-400">日本株・米国株分析 / 保有管理 / 買い増し試算 / Web Push</p>
         </div>
@@ -901,6 +901,7 @@
       let usCurrentView = 'card';
       let usdJpy = 155.0;
       let usMarketSummary = '成長テック株と連続増配・高配当ETFを組み合わせた米国株ウォッチリストです。';
+      let usSelectionMode = 'fallback';
       let usStocks = [];
       let chartInstance = null;
       let swRegistration = null;
@@ -1047,6 +1048,16 @@
         const typeFilter = document.getElementById('us-filter-type').value;
         const sortBy = document.getElementById('us-sort-by').value;
 
+        const selBadge = document.getElementById('us-selection-badge');
+        if (selBadge) {
+          if (usSelectionMode === 'ai-dynamic') {
+            selBadge.textContent = 'AI動的選定';
+            selBadge.className = 'shrink-0 rounded bg-emerald-500/20 px-1.5 py-0.5 font-semibold text-emerald-300';
+          } else {
+            selBadge.textContent = 'US AI';
+            selBadge.className = 'shrink-0 rounded bg-indigo-500/25 px-1.5 py-0.5 font-semibold text-indigo-200';
+          }
+        }
         document.getElementById('us-market-summary-text').textContent = usMarketSummary;
         document.getElementById('us-fx-badge').textContent = `$1 = ¥${Number(usdJpy).toFixed(2)}`;
         document.getElementById('us-fx-kpi').textContent = `¥${Number(usdJpy).toFixed(2)}`;
