@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T17:53:16+09:00",
+  "updatedAt": "2027-01-02T17:41:36+09:00",
   "appUrl": "./index.html",
   "holdings": [
     {
@@ -12,7 +12,7 @@
       "buyTarget": 175.0,
       "sellTarget": 215.0,
       "perkValue": 1500,
-      "analystRating": 4.5
+      "analystRating": 4.3
     },
     {
       "code": "8306",
@@ -22,7 +22,7 @@
       "currentPrice": 3100.0,
       "dividendPerShare": 104.0,
       "buyTarget": 2850.0,
-      "sellTarget": 3500.0,
+      "sellTarget": 3550.0,
       "perkValue": 0,
       "analystRating": 3.8
     },
@@ -34,7 +34,7 @@
       "currentPrice": 1184.0,
       "dividendPerShare": 14.0,
       "buyTarget": 1100.0,
-      "sellTarget": 1330.0,
+      "sellTarget": 1350.0,
       "perkValue": 12000,
       "analystRating": 4.0
     },
@@ -48,7 +48,7 @@
       "buyTarget": 5600.0,
       "sellTarget": 6700.0,
       "perkValue": 0,
-      "analystRating": 3.2
+      "analystRating": 3.1
     }
   ],
   "watchlist": [
@@ -57,24 +57,24 @@
       "name": "NTT",
       "currentPrice": 187.5,
       "dividendPerShare": 5.4,
-      "analystRating": 4.5,
+      "analystRating": 4.3,
       "perkValue": 1500,
       "perkScore": 1.5,
       "buyTarget": 175.0,
       "sellTarget": 215.0,
-      "aiReason": "配当2.88%と長期保有のdポイント優待が魅力。PER12.9倍と割安で少額投資でき押し目買い好機だが、金利や通信競争がリスク。"
+      "aiReason": "2万円弱で買える手軽さと配当2.88%に加え長期dポイント優待が魅力。175円付近が押し目だが国内通信の競争激化は留意。"
     },
     {
       "code": "7203",
       "name": "トヨタ自動車",
       "currentPrice": 3627.0,
       "dividendPerShare": 100.0,
-      "analystRating": 4.2,
+      "analystRating": 3.9,
       "perkValue": 0,
       "perkScore": 1.0,
-      "buyTarget": 3380.0,
-      "sellTarget": 4150.0,
-      "aiReason": "優待はないが配当2.76%、PER11.2倍・PBR1.14倍と割安感が強い。為替や世界景気リスクに注意しつつ押し目を狙いたい。"
+      "buyTarget": 3350.0,
+      "sellTarget": 4100.0,
+      "aiReason": "PER11倍台とPBR1.1倍台で割安感あり配当2.76%。優待はないが収益力強固で3350円は好機。為替変動リスクあり。"
     },
     {
       "code": "8267",
@@ -85,8 +85,8 @@
       "perkValue": 12000,
       "perkScore": 2.0,
       "buyTarget": 1100.0,
-      "sellTarget": 1330.0,
-      "aiReason": "配当1.18%だが買物還元等の優待価値1.2万円を含めた総合利回りが高水準。PBR2.68倍と割高気味で調整時の買いが有効。"
+      "sellTarget": 1350.0,
+      "aiReason": "配当利回り1.18%と低めだが買物還元等の優待価値1.2万円が強力。1100円台は狙い目だがPBR2.68倍とやや割高感。"
     },
     {
       "code": "8306",
@@ -97,80 +97,80 @@
       "perkValue": 0,
       "perkScore": 1.0,
       "buyTarget": 2850.0,
-      "sellTarget": 3500.0,
-      "aiReason": "優待なしだが配当3.35%の高水準。PER20.4倍は銀行株としてやや高めなため、金利動向のリスクを踏まえ押し目買いが妥当。"
+      "sellTarget": 3550.0,
+      "aiReason": "配当3.35%の高水準が魅力のメガバンク。優待なしだが2850円付近は押し目候補。PER20倍超で金利低下時の反落に注意。"
     },
     {
       "code": "2914",
       "name": "JT（日本たばこ産業）",
       "currentPrice": 6169.0,
       "dividendPerShare": 136.0,
-      "analystRating": 3.2,
+      "analystRating": 3.1,
       "perkValue": 0,
       "perkScore": 1.0,
       "buyTarget": 5600.0,
       "sellTarget": 6700.0,
-      "aiReason": "優待はなく配当集中型だが利回り2.2%と物足りない。PER20.5倍・PBR2.66倍と割高感があり、規制や為替リスクも含め静観。"
+      "aiReason": "優待なく配当集中だが現在値では利回り2.2%に低下。5600円以下まで引き付けたい。PER20倍超と規制リスクに警戒。"
     },
     {
       "code": "9433",
       "name": "KDDI",
       "currentPrice": 2940.0,
       "dividendPerShare": 84.0,
-      "analystRating": 4.3,
+      "analystRating": 4.1,
       "perkValue": 2000,
       "perkScore": 1.6,
-      "buyTarget": 2760.0,
-      "sellTarget": 3300.0,
-      "aiReason": "配当2.86%に加え2,000円相当の優待も魅力。PER14.2倍と適正で安定感があり押し目買い対象だが、料金競争がリスク。"
+      "buyTarget": 2750.0,
+      "sellTarget": 3350.0,
+      "aiReason": "配当2.86%とPonta等の優待2000円相当で総合力高い。PER14倍台と妥当で2750円付近は好機。競争激化がリスク。"
     },
     {
       "code": "8316",
       "name": "三井住友FG",
       "currentPrice": 2999.0,
       "dividendPerShare": 100.0,
-      "analystRating": 4.6,
+      "analystRating": 4.5,
       "perkValue": 0,
       "perkScore": 1.0,
       "buyTarget": 2800.0,
       "sellTarget": 3500.0,
-      "aiReason": "優待なしだが利回り3.33%、PER9.4倍と際立つ割安さ。高配当コア株として好機だが、景気減速や金利変動リスクには留意。"
+      "aiReason": "PER9.4倍の割安感と配当3.33%が光る。優待はないが2800円付近は絶好の買い場。景気後退や信用コスト増に留意。"
     },
     {
       "code": "3003",
       "name": "ヒューリック",
       "currentPrice": 1954.0,
       "dividendPerShare": 73.0,
-      "analystRating": 4.5,
+      "analystRating": 4.4,
       "perkValue": 3000,
       "perkScore": 1.7,
       "buyTarget": 1820.0,
-      "sellTarget": 2200.0,
-      "aiReason": "配当3.74%は最上位で、300株長期保有の優待カタログも強力。PER14.3倍で買いやすいが、不動産ゆえ金利上昇がリスク。"
+      "sellTarget": 2250.0,
+      "aiReason": "対象中最高の配当3.74%に加え300株長期で優待3000円相当。1820円付近で仕込みたい。金利上昇による調達コスト増注意。"
     },
     {
       "code": "9434",
       "name": "ソフトバンク",
       "currentPrice": 258.1,
       "dividendPerShare": 8.7,
-      "analystRating": 3.9,
+      "analystRating": 3.7,
       "perkValue": 1000,
       "perkScore": 1.5,
-      "buyTarget": 235.0,
-      "sellTarget": 280.0,
-      "aiReason": "配当3.37%と少額で狙えるPayPay優待が魅力。ただPER22.3倍・PBR3.97倍と割高感があり、調整局面での買いを推奨。"
+      "buyTarget": 238.0,
+      "sellTarget": 290.0,
+      "aiReason": "配当3.37%と1年保有でPayPay1000円分の優待が少額投資に好適。238円付近が押し目。PBR約4倍の割高感に注意。"
     },
     {
       "code": "8058",
       "name": "三菱商事",
       "currentPrice": 5283.0,
       "dividendPerShare": 126.0,
-      "analystRating": 3.0,
+      "analystRating": 3.2,
       "perkValue": 0,
       "perkScore": 1.0,
-      "buyTarget": 4750.0,
-      "sellTarget": 5700.0,
-      "aiReason": "累進配当は魅力だが優待なし・利回り2.39%と低調。PER24.9倍と割高で資源価格下落リスクも強いため、大幅な押し目待ち。"
+      "buyTarget": 4800.0,
+      "sellTarget": 5800.0,
+      "aiReason": "累進配当と自社株買いは魅力だがPER約25倍で利回り2.39%はやや過熱感。優待もなく4800円以下待ち。資源安に注意。"
     }
   ],
   "subscriptions": []
